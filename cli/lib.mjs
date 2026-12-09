@@ -8,6 +8,11 @@ export async function connect() {
 }
 export const panelOpen = (page) => page.evaluate(() => document.body.innerText.includes('互动消息'));
 export async function ensurePanel(page, log = console.log) {
+  // 个人主页等页面通知面板打不开，先回到精选页
+  if (!/jingxuan|\/video\//.test(page.url())) {
+    await page.goto('https://www.douyin.com/jingxuan', { waitUntil: 'domcontentloaded' }).catch(() => {});
+    await sleep(2500);
+  }
   for (let i = 0; i < 6; i++) {
     if (await panelOpen(page)) return true;
     const bell = await page.evaluate(() => { const el=[...document.querySelectorAll('[data-e2e="something-button"]')].find(x=>(x.innerText||'').includes('通知')); if(!el) return null; const r=el.getBoundingClientRect(); return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}; });

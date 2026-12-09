@@ -197,6 +197,14 @@ async function main() {
 
   const { b, page } = await ensureChrome();
 
+  // 未登录时给明确提示，而不是让人猜 status_code=8
+  const loggedOut = await page.evaluate(() => /扫码登录/.test(document.body.innerText) || !!document.querySelector('[data-e2e="login-button"]')).catch(() => false);
+  if (loggedOut) {
+    console.error('[x] 调试 Chrome 里的抖音是未登录状态。请在刚打开的那个窗口里扫码/短信登录，然后再跑一次。');
+    console.error('    （登录态存在 ~/.dsh/douyin-chrome，登录一次即可长期复用）');
+    await b.disconnect(); process.exit(3);
+  }
+
   if (cmd === 'whoami') {
     await page.goto('https://www.douyin.com/user/self', { waitUntil: 'domcontentloaded' }).catch(() => {});
     await sleep(4000);
@@ -208,6 +216,7 @@ async function main() {
       return { name, douyin, stat };
     });
     console.log(JSON.stringify(info, null, 2));
+    await page.goto('https://www.douyin.com/jingxuan', { waitUntil: 'domcontentloaded' }).catch(() => {});
     await b.disconnect(); return;
   }
 
