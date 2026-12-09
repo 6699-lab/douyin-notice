@@ -1,0 +1,12 @@
+{
+  "name": "douyin-notice",
+  "version": "1.0.0",
+  "description": "批量清理抖音互动消息：按类型/按人筛选后批量删除，或一键清空（走官方接口，100ms/条）",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "douyin-notice": "cli/notice.mjs" },
+  "files": ["cli", "SKILL.md", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "keywords": ["douyin", "抖音", "notification", "cleanup", "cli", "skill"],
+  "dependencies": { "puppeteer-core": "^26.1.0" }
+}
